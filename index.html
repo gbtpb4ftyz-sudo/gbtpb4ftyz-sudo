@@ -112,7 +112,17 @@
 <div class="field"><label id="mengenlabel" for="menge">Menge in SRM</label><input id="menge" type="number" min="0.5" max="100" step="0.5" value="3"></div>
 <div class="field" id="packfeld" hidden><label for="pack">Bigpack-Verpackung</label><select id="pack"><option value="0">Holz ausschütten (0 €)</option><option value="18.50">Bigpack behalten (+18,50 €)</option></select></div>
 <div class="field"><label for="modus">Übergabe</label><select id="modus"><option value="Lieferung">Lieferung anfragen</option><option value="Selbstabholung">Selbstabholung anfragen</option></select></div>
-<div class="field"><label for="plz">PLZ / Ort (bei Lieferung)</label><input id="plz" placeholder="z. B. 25584 Holstenniendorf"></div></div>
+<div class="field">
+  <label for="plz">PLZ / Ort (bei Lieferung)</label>
+  <input id="plz" placeholder="z. B. 25584 Holstenniendorf">
+</div>
+
+<div class="field" id="entfernungFeld">
+  <label for="entfernung">Entfernung in km (einfache Strecke)</label>
+  <input id="entfernung" type="number" min="0" max="30" step="0.1" placeholder="z. B. 10">
+  <small>20 € Grundpauschale + 1,50 € je km</small>
+</div>
+</div>
 <div class="field"><label for="bemerkung">Weitere Angaben (optional)</label><textarea id="bemerkung" placeholder="Wunschtermin, Rückfragen …"></textarea></div>
 <div class="summary" id="summe" aria-live="polite"></div><div class="actions"><a id="wa" class="btn" target="_blank" rel="noopener noreferrer">Per WhatsApp anfragen</a><a id="mail" class="btn alt">Per E-Mail anfragen</a></div></div></section>
 <section id="lieferung" class="wrap"><h2>Lieferung &amp; Abholung</h2><p>Wir liefern nach Absprache im Kreis Steinburg und Umgebung. Selbstabholung ist nach vorheriger Bestellanfrage möglich. Die genauen Abholdetails erhältst du nach Vereinbarung.</p><p>Lieferkosten hängen von Entfernung und Menge ab und werden individuell bestätigt.</p></section>
@@ -126,21 +136,20 @@ const groesse = Number(document.getElementById('bigpackGroesse').value);
 const trocknung = document.getElementById('bigpackArt').value;
 
 const bigpackPreise = {
-  '1.2': {frisch: 109.14, trocken: 121.98, kammer: 150.00},
-  '1.4': {frisch: 125.00, trocken: 142.31, kammer: 175.00},
-  '1.6': {frisch: 145.52, trocken: 162.64, kammer: 200.00}
+  '1.2': {frisch: 109.14, trocken: 121.98},
+  '1.4': {frisch: 125.00, trocken: 142.31},
+  '1.6': {frisch: 145.52, trocken: 162.64}
 };
 
 const names = {
   frisch: 'Frisches Brennholz',
   trocken: 'Luftgetrocknetes Brennholz',
-  kammer: 'Kammergetrocknetes Brennholz (Vorbestellung ab März 2027)',
-  bigpack: 'Bigpack ' + groesse.toLocaleString('de-DE') + ' SRM – ' + (trocknung === 'frisch' ? 'Frisch' : trocknung === 'kammer' ? 'Kammergetrocknet (Vorbestellung ab März 2027)' : 'Luftgetrocknet')
+  bigpack: 'Bigpack ' + groesse.toLocaleString('de-DE') + ' SRM – ' + (trocknung === 'frisch' ? 'Frisch' : 'Luftgetrocknet')
 };
 
 const unit = art.value === 'bigpack'
   ? bigpackPreise[String(groesse)][trocknung]
-  : {frisch: 90.95, trocken: 101.65, kammer: 125}[art.value];
+  : {frisch: 90.95, trocken: 101.65}[art.value];
 
 const total = Math.round((unit + (big ? Number(pack.value) : 0)) * qty * 100) / 100;
 
