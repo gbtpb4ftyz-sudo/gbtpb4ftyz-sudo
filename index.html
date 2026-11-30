@@ -106,7 +106,7 @@
   <select id="bigpackArt">
     <option value="frisch">Frisch</option>
     <option value="trocken">Luftgetrocknet</option>
-<option value="kammer">Kammergetrocknet (ab März 2027)</option>
+
   </select>
 </div>
 <div class="field"><label id="mengenlabel" for="menge">Menge in SRM</label><input id="menge" type="number" min="0.5" max="100" step="0.5" value="3"></div>
@@ -122,7 +122,7 @@
   <input id="entfernung" type="number" min="0" max="30" step="0.1" placeholder="z. B. 10">
   <small>20 € Grundpauschale + 1,50 € je km</small>
 </div>
-</div>
+
 <div class="field"><label for="bemerkung">Weitere Angaben (optional)</label><textarea id="bemerkung" placeholder="Wunschtermin, Rückfragen …"></textarea></div>
 <div class="summary" id="summe" aria-live="polite"></div><div class="actions"><a id="wa" class="btn" target="_blank" rel="noopener noreferrer">Per WhatsApp anfragen</a><a id="mail" class="btn alt">Per E-Mail anfragen</a></div></div></section>
 <section id="lieferung" class="wrap"><h2>Lieferung &amp; Abholung</h2><p>Wir liefern nach Absprache im Kreis Steinburg und Umgebung. Selbstabholung ist nach vorheriger Bestellanfrage möglich. Die genauen Abholdetails erhältst du nach Vereinbarung.</p><p>Lieferkosten hängen von Entfernung und Menge ab und werden individuell bestätigt.</p></section>
@@ -161,10 +161,54 @@ const packaging = big
     : 'Holz wird ausgeschüttet, Bigpack(s) bleiben beim Verkäufer')
   : 'Keine Bigpack-Verpackung';
 
-summe.innerHTML = '<strong>Holzpreis (ohne Lieferung): ' + euro(total) + '</strong><br><small>' + volume.toLocaleString('de-DE') + ' SRM, inkl. 7 % USt. Lieferkosten auf Anfrage; unverbindliche Berechnung.</small>';
+const lieferung = $('modus').value === 'Lieferung';
+$('entfernungFeld').hidden = !lieferung;
 
-const msg='Hallo MT Brennholz, ich möchte unverbindlich anfragen:\nHolz: '+names[art.value]+'\nMenge: '+volume.toLocaleString('de-DE')+' SRM'+(big?' ('+qty+' Bigpack(s))':'')+'\nVerpackung: '+packaging+'\nÜbergabe: '+$('modus').value+'\nPLZ / Ort: '+($('plz').value||'nicht angegeben')+'\nBerechneter Holzpreis: '+euro(total)+' inkl. 7 % USt., zzgl. ggf. Lieferung\nAnmerkungen: '+($('bemerkung').value||'keine')+'\nBitte um Rückmeldung zu Preis und Verfügbarkeit.';wa.href='https://wa.me/491735390486?text='+encodeURIComponent(msg);mail.href='mailto:Marvintrede@googlemail.com?subject='+encodeURIComponent('Brennholzanfrage')+'&body='+encodeURIComponent(msg)}
-[art,menge,pack,$('bigpackGroesse'),$('bigpackArt'),$('modus'),$('plz'),$('bemerkung')].forEach(el=>{
+const km = Number($('entfernung').value);
+
+const gueltig = $('entfernung').value.trim() !== ''
+  && Number.isFinite(km) && km >= 0 && km <= 30;
+
+const lieferkosten = lieferung && gueltig
+  ? Math.round((20 + km * 1.50) * 100) / 100
+  : 0;
+
+const gesamt = total + lieferkosten;
+
+const liefertext = lieferung
+  ? (gueltig ? euro(lieferkosten) : 'Bitte Entfernung eingeben (0–30 km)')
+  : '0,00 € (Selbstabholung)';
+
+const gesamttext = lieferung && !gueltig
+  ? 'Noch offen'
+  : euro(gesamt);
+
+summe.innerHTML =
+  'Holzpreis: ' + euro(total) +
+  '<br>Lieferkosten: ' + liefertext +
+  '<br><strong>Gesamtpreis: ' + gesamttext +
+  '</strong><br><small>Unverbindliche Berechnung</small>';
+
+const msg = 'Hallo MT Brennholz, ich möchte unverbindlich anfragen:' +
+  '\nHolz: ' + names[art.value] +
+  '\nMenge: ' + volume.toLocaleString('de-DE') + ' SRM' +
+  (big ? ' (' + qty + ' Bigpack(s))' : '') +
+  '\nVerpackung: ' + packaging +
+  '\nÜbergabe: ' + $('modus').value +
+  '\nPLZ / Ort: ' + $('plz').value +
+  '\nEntfernung: ' + (lieferung && gueltig ? km + ' km' : '–') +
+  '\nHolzpreis: ' + euro(total) +
+  '\nLieferkosten: ' + liefertext +
+  '\nGesamtpreis: ' + gesamttext +
+  '\nAnmerkungen: ' + ($('bemerkung').value || 'keine');
+
+wa.href = 'https://wa.me/491735390486?text=' + encodeURIComponent(msg);
+mail.href = 'mailto:Marvintrede@googlemail.com?subject=' +
+  encodeURIComponent('Brennholzanfrage') +
+  '&body=' + encodeURIComponent(msg);
+}
+
+[art,menge,pack,$('bigpackGroesse'),$('bigpackArt'),$('modus'),$('plz'),$('entfernung'),$('bemerkung')].forEach(el=>{
   el.addEventListener('input',update);
   el.addEventListener('change',update);
 });
