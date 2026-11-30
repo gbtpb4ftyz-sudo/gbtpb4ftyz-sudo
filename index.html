@@ -10,6 +10,27 @@
 <article class="card"><h3>Frisches Brennholz</h3><div class="price">90,95 € / SRM</div><p class="muted">Inkl. 7 % USt. Zum weiteren Trocknen vor der Verwendung.</p></article>
 <article class="card"><h3>Luftgetrocknetes Brennholz</h3><div class="price">101,65 € / SRM</div><p class="muted">Inkl. 7 % USt.</p></article>
  
+<article class="card">
+  <span style="background:#e8a317;color:#fff;padding:6px 12px;border-radius:6px;">
+    Ab März 2027 verfügbar
+  </span>
+
+  <h3>Kammergetrocknetes Brennholz</h3>
+
+  <p>Hochwertiges, kammergetrocknetes Brennholz.
+  Ofenfertig und direkt verwendbar.</p>
+
+  <p><strong>125,00 € / SRM</strong><br>
+  inkl. 7 % USt.</p>
+
+  <p>Standard-Scheitlänge: 25 cm</p>
+
+  <p>Jetzt unverbindlich vorbestellen und
+  Brennholz für 2027 sichern!</p>
+
+  <p>Abholung oder Lieferung ab März 2027.</p>
+</article>
+
 <article class="card" style="grid-column:1/-1;">
   <h3>Brennholz im Bigpack</h3>
   <p>Erhältlich in drei verschiedenen Größen.</p>
@@ -55,6 +76,7 @@
   <select id="art">
     <option value="frisch">Frisch – 90,95 €/SRM</option>
     <option value="trocken">Luftgetrocknet – 101,65 €/SRM</option>
+   <option value="kammer">Kammergetrocknet – 125,00 €/SRM (Vorbestellung ab März 2027)</option>
     <option value="bigpack">Bigpack</option>
   </select>
 </div>
@@ -98,12 +120,12 @@ const bigpackPreise = {
 const names = {
   frisch: 'Frisches Brennholz',
   trocken: 'Luftgetrocknetes Brennholz',
-  bigpack: 'Bigpack ' + groesse.toLocaleString('de-DE') + ' SRM – ' + (trocknung === 'frisch' ? 'Frisch' : 'Luftgetrocknet')
+kammer: 'Kammergetrocknetes Brennholz (Vorbestellung ab März 2027)',  bigpack: 'Bigpack ' + groesse.toLocaleString('de-DE') + ' SRM – ' + (trocknung === 'frisch' ? 'Frisch' : 'Luftgetrocknet')
 };
 
 const unit = art.value === 'bigpack'
   ? bigpackPreise[String(groesse)][trocknung]
-  : {frisch: 90.95, trocken: 101.65}[art.value];
+  : {frisch: 90.95, trocken: 101.65, kammer: 125}[art.value];
 
 const total = Math.round((unit + (big ? Number(pack.value) : 0)) * qty * 100) / 100;
 
