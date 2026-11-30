@@ -99,7 +99,7 @@
 <div class="field" id="entfernungFeld">
   <label for="entfernung">Entfernung in km (einfache Strecke)</label>
   <input id="entfernung" type="number" min="0" max="30" step="0.1" placeholder="z. B. 10">
-  <small>20 € Grundpauschale + 1,50 € je km</small>
+ <small>20 € Grundpauschale + 1,25 € je km</small> 
 </div>
 
 <div class="field"><label for="bemerkung">Weitere Angaben (optional)</label><textarea id="bemerkung" placeholder="Wunschtermin, Rückfragen …"></textarea></div>
@@ -149,7 +149,7 @@ const gueltig = $('entfernung').value.trim() !== ''
   && Number.isFinite(km) && km >= 0 && km <= 30;
 
 const lieferkosten = lieferung && gueltig
-  ? Math.round((20 + km * 1.50) * 100) / 100
+? Math.round((20 + km * 1.25) * 100) / 100  
   : 0;
 
 const gesamt = total + lieferkosten;
