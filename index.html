@@ -112,15 +112,16 @@ const groesse = Number(document.getElementById('bigpackGroesse').value);
 const trocknung = document.getElementById('bigpackArt').value;
 
 const bigpackPreise = {
-  '1.2': {frisch: 109.14, trocken: 121.98},
-  '1.4': {frisch: 125.00, trocken: 142.31},
-  '1.6': {frisch: 145.52, trocken: 162.64}
+  '1.2': {frisch: 109.14, trocken: 121.98, kammer: 150.00},
+  '1.4': {frisch: 125.00, trocken: 142.31, kammer: 175.00},
+  '1.6': {frisch: 145.52, trocken: 162.64, kammer: 200.00}
 };
 
 const names = {
   frisch: 'Frisches Brennholz',
   trocken: 'Luftgetrocknetes Brennholz',
-kammer: 'Kammergetrocknetes Brennholz (Vorbestellung ab März 2027)',  bigpack: 'Bigpack ' + groesse.toLocaleString('de-DE') + ' SRM – ' + (trocknung === 'frisch' ? 'Frisch' : 'Luftgetrocknet')
+  kammer: 'Kammergetrocknetes Brennholz (Vorbestellung ab März 2027)',
+  bigpack: 'Bigpack ' + groesse.toLocaleString('de-DE') + ' SRM – ' + (trocknung === 'frisch' ? 'Frisch' : trocknung === 'kammer' ? 'Kammergetrocknet (Vorbestellung ab März 2027)' : 'Luftgetrocknet')
 };
 
 const unit = art.value === 'bigpack'
