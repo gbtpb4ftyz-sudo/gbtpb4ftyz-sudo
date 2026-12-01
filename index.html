@@ -230,7 +230,7 @@
     const groesse = Number($('bigpackGroesse').value);
 
     $('bigpackAuswahl').hidden = !big;
-    $('bigpackAuswahl').style.display = big ? 'flex' : 'none';
+    $('bigpackAuswahl').style.display = big ? 'block' : 'none';
 
     $('mengenlabel').textContent = big
       ? 'Anzahl Bigpacks'
@@ -270,7 +270,7 @@
     const lieferung = $('modus').value === 'Lieferung';
 
     $('entfernungFeld').hidden = !lieferung;
-    $('entfernungFeld').style.display = lieferung ? 'flex' : 'none';
+   $('entfernungFeld').style.display = lieferung ? 'block' : 'none';
 
     const km = Number($('entfernung').value);
 
