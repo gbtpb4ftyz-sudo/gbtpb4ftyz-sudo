@@ -149,7 +149,7 @@ const gueltig = $('entfernung').value.trim() !== ''
   && Number.isFinite(km) && km >= 0 && km <= 30;
 
 const lieferkosten = lieferung && gueltig
-? Math.round((20 + km * 1.25) * 100) / 100  
+ ? Math.round((15 + km * 1.25) * 100) / 100                 
   : 0;
 
 const gesamt = total + lieferkosten;
