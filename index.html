@@ -16,7 +16,7 @@
 <article class="card"><h3>Luftgetrocknetes Brennholz</h3><div class="price">101,65 € / SRM</div><p class="muted">Inkl. 7 % USt.</p></article>
  
 
-
+<article class="card"><h3>Pappel sortenrein – frisch</h3><div class="price">69,00 € / SRM</div><p class="muted">Inkl. 7 % USt. Schnell trocknend, ideal für die Übergangszeit. 100 % Pappel, ca. 25 cm Scheitlänge.</p></article>
 <article class="card" style="grid-column:1/-1;">
   <h3>Brennholz im Bigpack</h3>
   <p>Erhältlich in drei verschiedenen Größen.</p>
@@ -68,7 +68,7 @@
   <select id="art">
     <option value="frisch">Frisch – 90,95 €/SRM</option>
     <option value="trocken">Luftgetrocknet – 101,65 €/SRM</option>
-   
+ <option value="pappel">Pappel sortenrein, frisch – 69,00 €/SRM</option>  
     <option value="bigpack">Bigpack</option>
   </select>
 </div>
@@ -85,7 +85,7 @@
   <select id="bigpackArt">
     <option value="frisch">Frisch</option>
     <option value="trocken">Luftgetrocknet</option>
-
+<option value="pappel">Pappel sortenrein – frisch</option>
   </select>
 </div>
 <div class="field"><label id="mengenlabel" for="menge">Menge in SRM</label><input id="menge" type="number" min="0.5" max="100" step="0.5" value="3"></div>
@@ -115,9 +115,9 @@ const groesse = Number(document.getElementById('bigpackGroesse').value);
 const trocknung = document.getElementById('bigpackArt').value;
 
 const bigpackPreise = {
-  '1.2': {frisch: 109.14, trocken: 121.98},
-  '1.4': {frisch: 125.00, trocken: 142.31},
-  '1.6': {frisch: 145.52, trocken: 162.64}
+  '1.2': {frisch: 109.14, trocken: 121.98, pappel: 82.80},
+  '1.4': {frisch: 125.00, trocken: 142.31, pappel: 96.60},
+  '1.6': {frisch: 145.52, trocken: 162.64, pappel: 110.40}
 };
 
 const names = {
