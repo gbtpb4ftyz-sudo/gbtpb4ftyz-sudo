@@ -264,11 +264,13 @@ Ab 4 SRM: 82,00 €/SRM</p>
       return;
     }
 
-    const einzelpreis = big
-      ? bigpackPreise[String(groesse)][
-          holzart === 'pappel' ? 'pappel' : beschaffenheit
-        ]
-      : preise[holzart][beschaffenheit];
+  const einzelpreis = big
+  ? bigpackPreise[String(groesse)][
+      holzart === 'pappel' ? 'pappel' : beschaffenheit
+    ]
+  : holzart === 'laubholz' && beschaffenheit === 'frisch'
+    ? (menge >= 4 ? 82 : menge >= 3 ? 85 : 88)
+    : preise[holzart][beschaffenheit];
 
     const holzpreis = Math.round(einzelpreis * menge * 100) / 100;
     const verpackung = behalten ? menge * 18.50 : 0;
