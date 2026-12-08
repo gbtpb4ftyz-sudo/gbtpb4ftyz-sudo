@@ -229,10 +229,20 @@ birke: { frisch: 99.00 }
   let previousBig = false;
 
   function update() {
-    const holzart = $('holzart').value;
-    const gebinde = $('gebinde').value;
-    const big = gebinde !== 'lose';
-    const behalten = gebinde === 'behalten';
+  const holzart = $('holzart').value;
+
+const gebindeSelect = $('gebinde');
+
+gebindeSelect.querySelector('option[value="bigpack"]').disabled = holzart === 'birke';
+gebindeSelect.querySelector('option[value="behalten"]').disabled = holzart === 'birke';
+
+if (holzart === 'birke') {
+  gebindeSelect.value = 'lose';
+}
+
+const gebinde = gebindeSelect.value;
+const big = gebinde !== 'lose';
+const behalten = gebinde === 'behalten';
 
     const trockenOption = $('beschaffenheit')
       .querySelector('option[value="trocken"]');
