@@ -336,14 +336,12 @@ if (holzart === 'pappel' || holzart === 'birke') {
         ? 'Bigpack behalten'
         : 'Bigpack entleeren';
 
-    $('summe').innerHTML =
-      '<strong>' + holzname + ' – ' + zustand + '</strong>' +
+        $('summe').innerHTML =
+      '<strong>Deine Anfrage im Überblick</strong>' +
+      '<br>' + holzname + ' – ' + zustand +
+      '<br>Scheitlänge: 25 cm' +
       '<br>Menge: ' + volumen.toLocaleString('de-DE') + ' SRM' +
-      '<br>Holzpreis: ' + euro(holzpreis) +
-      (behalten ? '<br>Bigpack-Verpackung: ' + euro(verpackung) : '') +
-      '<br>Lieferkosten: ' + liefertext +
-      '<br><strong>Gesamtpreis: ' + gesamttext + '</strong>' +
-      '<br><small>Alle Preise inkl. 7 % USt. – unverbindliche Berechnung</small>';
+      '<br><small>Du erhältst von uns ein individuelles, unverbindliches Angebot.</small>';
 
     const msg =
       'Hallo MT Brennholz, ich möchte unverbindlich anfragen:' +
