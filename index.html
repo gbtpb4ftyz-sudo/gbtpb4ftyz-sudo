@@ -343,20 +343,16 @@ if (holzart === 'pappel' || holzart === 'birke') {
       '<br>Menge: ' + volumen.toLocaleString('de-DE') + ' SRM' +
       '<br><small>Du erhältst von uns ein individuelles, unverbindliches Angebot.</small>';
 
-    const msg =
-      'Hallo MT Brennholz, ich möchte unverbindlich anfragen:' +
+        const msg =
+      'Hallo MT Brennholz, ich möchte gerne ein unverbindliches Angebot erhalten:' +
       '\nHolzart: ' + holzname +
       '\nBeschaffenheit: ' + zustand +
+      '\nScheitlänge: 25 cm' +
       '\nGebinde: ' + gebindetext +
       '\nMenge: ' + volumen.toLocaleString('de-DE') + ' SRM' +
       (big ? '\nBigpacks: ' + menge + ' x ' + groesse.toLocaleString('de-DE') + ' SRM' : '') +
       '\nÜbergabe: ' + $('modus').value +
       '\nPLZ / Ort: ' + $('plz').value +
-      '\nEntfernung: ' + (lieferung && gueltig ? km + ' km' : '–') +
-      '\nHolzpreis: ' + euro(holzpreis) +
-      '\nVerpackung: ' + euro(verpackung) +
-      '\nLieferkosten: ' + liefertext +
-      '\nGesamtpreis: ' + gesamttext +
       '\nAnmerkungen: ' + ($('bemerkung').value || 'Keine');
 
     $('wa').href = 'https://wa.me/491735390486?text=' +
