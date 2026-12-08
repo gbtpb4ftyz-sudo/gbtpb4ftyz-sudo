@@ -321,8 +321,10 @@ if (holzart === 'pappel' || holzart === 'birke') {
       : euro(gesamt);
 
     const holzname = holzart === 'pappel'
-      ? 'Pappel sortenrein'
-      : 'Laubholz-Mix';
+  ? 'Pappel sortenrein'
+  : holzart === 'birke'
+    ? 'Birke sortenrein (auf Anfrage)'
+    : 'Laubholz-Mix';
 
     const zustand = beschaffenheit === 'frisch'
       ? 'Frisch'
