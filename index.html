@@ -237,11 +237,11 @@ birke: { frisch: 99.00 }
     const trockenOption = $('beschaffenheit')
       .querySelector('option[value="trocken"]');
 
-    trockenOption.disabled = holzart === 'pappel';
+    trockenOption.disabled = holzart === 'pappel' || holzart === 'birke';
 
-    if (holzart === 'pappel') {
-      $('beschaffenheit').value = 'frisch';
-    }
+if (holzart === 'pappel' || holzart === 'birke') {
+  $('beschaffenheit').value = 'frisch';
+}
 
     const beschaffenheit = $('beschaffenheit').value;
     const groesse = Number($('bigpackGroesse').value);
