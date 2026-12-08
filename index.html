@@ -284,42 +284,7 @@ if (holzart === 'pappel' || holzart === 'birke') {
       return;
     }
 
-  const einzelpreis = big
-  ? bigpackPreise[String(groesse)][
-      holzart === 'pappel' ? 'pappel' : beschaffenheit
-    ]
-  : holzart === 'laubholz' && beschaffenheit === 'frisch'
-    ? (menge >= 4 ? 82 : menge >= 3 ? 85 : 88)
-    : preise[holzart][beschaffenheit];
-
-    const holzpreis = Math.round(einzelpreis * menge * 100) / 100;
-    const verpackung = behalten ? menge * 18.50 : 0;
-    const volumen = big ? menge * groesse : menge;
-
-    const lieferung = $('modus').value === 'Lieferung';
-
-    $('entfernungFeld').hidden = !lieferung;
-   $('entfernungFeld').style.display = lieferung ? 'block' : 'none';
-
-    const km = Number($('entfernung').value);
-
-    const gueltig = $('entfernung').value.trim() !== '' &&
-      Number.isFinite(km) && km >= 0 && km <= 30;
-
-    const lieferkosten = lieferung && gueltig
-? Math.round((10 + km * 1.10) * 100) / 100
-      : 0;
-
-    const gesamt = holzpreis + verpackung + lieferkosten;
-
-    const liefertext = lieferung
-      ? (gueltig ? euro(lieferkosten) : 'Bitte Entfernung eingeben (0–30 km)')
-      : '0,00 € (Selbstabholung)';
-
-    const gesamttext = lieferung && !gueltig
-      ? 'Noch offen'
-      : euro(gesamt);
-
+  const volumen = big ? menge * groesse : menge;
     const holzname = holzart === 'pappel'
   ? 'Pappel sortenrein'
   : holzart === 'birke'
