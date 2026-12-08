@@ -209,23 +209,7 @@ Ab 4 SRM: 82,00 €/SRM</p>
   'use strict';
 
   const $ = id => document.getElementById(id);
-  const euro = n => n.toLocaleString('de-DE', {
-    style: 'currency',
-    currency: 'EUR'
-  });
-
-  const preise = {
-    laubholz: { frisch: 88.00, trocken: 101.65 },
-    pappel: { frisch: 69.00 },
-birke: { frisch: 99.00 }
-  };
-
-  const bigpackPreise = {
-    '1.2': { frisch: 109.14, trocken: 121.98, pappel: 82.80 },
-    '1.4': { frisch: 125.00, trocken: 142.31, pappel: 96.60 },
-    '1.6': { frisch: 145.52, trocken: 162.64, pappel: 110.40 }
-  };
-
+  const volumen = big ? menge * groesse : menge;
   let previousBig = false;
 
   function update() {
