@@ -270,7 +270,9 @@ if (holzart === 'nadelholz') {
   ? 'Pappel sortenrein'
   : holzart === 'birke'
     ? 'Birke sortenrein (auf Anfrage)'
-    : 'Laubholz-Mix';
+    : holzart === 'nadelholz'
+      ? 'Nadelholz-Mix'
+      : 'Laubholz-Mix';
 
     const zustand = beschaffenheit === 'frisch'
       ? 'Frisch'
