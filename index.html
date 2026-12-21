@@ -207,11 +207,12 @@ Ab 4 SRM: 82,00 €/SRM</p>
   const holzart = $('holzart').value;
 
 const gebindeSelect = $('gebinde');
+const nurLose = holzart === 'birke' || holzart === 'nadelholz';
 
-gebindeSelect.querySelector('option[value="bigpack"]').disabled = holzart === 'birke';
-gebindeSelect.querySelector('option[value="behalten"]').disabled = holzart === 'birke';
+gebindeSelect.querySelector('option[value="bigpack"]').disabled = nurLose;
+gebindeSelect.querySelector('option[value="behalten"]').disabled = nurLose;
 
-if (holzart === 'birke') {
+if (nurLose) {
   gebindeSelect.value = 'lose';
 }
 
@@ -219,13 +220,18 @@ const gebinde = gebindeSelect.value;
 const big = gebinde !== 'lose';
 const behalten = gebinde === 'behalten';
 
-    const trockenOption = $('beschaffenheit')
-      .querySelector('option[value="trocken"]');
+$('beschaffenheit').querySelector('option[value="frisch"]').disabled =
+  holzart === 'nadelholz';
 
-    trockenOption.disabled = holzart === 'pappel' || holzart === 'birke';
+$('beschaffenheit').querySelector('option[value="trocken"]').disabled =
+  holzart === 'pappel' || holzart === 'birke';
 
 if (holzart === 'pappel' || holzart === 'birke') {
   $('beschaffenheit').value = 'frisch';
+}
+
+if (holzart === 'nadelholz') {
+  $('beschaffenheit').value = 'trocken';
 }
 
     const beschaffenheit = $('beschaffenheit').value;
